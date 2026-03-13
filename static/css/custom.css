@@ -1137,6 +1137,7 @@ textarea {
   transition: all 0.25s var(--transition-default);
   outline: none;
   box-shadow: var(--neu-inset-light), var(--neu-inset-dark);
+  animation: none !important;
 }
 
 .form-input::placeholder,
@@ -1170,10 +1171,14 @@ textarea {
 select.form-input,
 select {
   cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   padding-right: 36px;
   background-repeat: no-repeat;
   background-position: right 14px center;
+  background-size: 14px 14px;
+  width: 100%;
 }
 
 [data-theme="light"] select.form-input,
@@ -1212,10 +1217,21 @@ input[type="checkbox"] {
 .search-bar input,
 .search-bar select {
   box-shadow: none;
+  animation: none !important;
 }
 
 .search-bar input {
   flex: 1;
+}
+
+/* FIX: prevent select from stretching full width in search bar */
+.search-bar select {
+  width: auto !important;
+  min-width: 120px !important;
+  max-width: 160px !important;
+  flex-shrink: 0 !important;
+  background-size: 14px 14px !important;
+  background-repeat: no-repeat !important;
 }
 
 /* ===== FLEX ===== */
@@ -1630,8 +1646,8 @@ input[type="checkbox"] {
 }
 
 @keyframes shimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 .skeleton-text {
@@ -1649,4 +1665,22 @@ input[type="checkbox"] {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
+}
+/* ===== DARK MODE INLINE STYLE OVERRIDES ===== */
+[data-theme="dark"] .modal-overlay > div,
+[data-theme="dark"] [style*="background: #fff"],
+[data-theme="dark"] [style*="background:#fff"],
+[data-theme="dark"] [style*="background: white"] {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] [style*="color: #64748b"],
+[data-theme="dark"] [style*="color:#64748b"] {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] [style*="color: red"],
+[data-theme="dark"] [style*="color:red"] {
+  color: var(--danger-text) !important;
 }

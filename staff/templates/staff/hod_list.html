@@ -15,8 +15,7 @@
       placeholder="Search HODs..."
       value="{{search }}"
     />
-    <select name="department" onchange="this.form.submit()">
-      <option value="">All Departments</option>
+    <select name="department" style="width:auto; min-width:140px; max-width:180px; background-size:14px 14px; background-repeat:no-repeat; flex-shrink:0;"      <option value="">All Departments</option>
       {%for dept in departments %} {%if dept %}
       <option
         value="{{dept }}"
@@ -52,17 +51,17 @@
         <td class="actions">
           <a
             href="{%url 'hod_detail' pk=hod.pk %}"
-            class="btn btn-secondary btn-sm">👁</a>
+            class="btn btn-secondary btn-sm">👁View</a>
           <a
             href="{%url 'hod_edit' pk=hod.pk %}"
-            class="btn btn-warning btn-sm">✏️</a>
+            class="btn btn-warning btn-sm">✏️Edit</a>
           <form
             method="POST"
             action="{%url 'hod_delete' pk=hod.pk %}"
             style="display: inline"
             onsubmit="return confirm('Delete this HOD?');">
             {%csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm">🗑</button>
+            <button type="submit" class="btn btn-danger btn-sm">🗑Delete</button>
           </form>
         </td>
       </tr>

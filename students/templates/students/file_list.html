@@ -22,8 +22,7 @@ Files{%endblock %} {%block content %}
       value="{{search }}"
     />
     {%if years %}
-    <select name="year" onchange="this.form.submit()">
-      <option value="">All Years</option>
+      <select name="year" onchange="this.form.submit()" style="width:auto; min-width:120px; max-width:160px; background-size:14px 14px; background-repeat:no-repeat; flex-shrink:0;">      <option value="">All Years</option>
       {%for y in years %}
       <option value="{{y }}" {%if y == selected_year %}selected{%endif %}>
         {{y }}

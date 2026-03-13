@@ -56,8 +56,7 @@ class StudentEditForm(forms.ModelForm):
             'email': forms.EmailInput(attrs={'class': 'form-input'}),
             'parent_phone': forms.TextInput(attrs={'class': 'form-input'}),
             'birthdate': forms.DateInput(attrs={'class': 'form-input', 'type': 'date'}),
-            'gender': forms.Select(attrs={'class': 'form-input'}),
-            'address': forms.Textarea(attrs={'class': 'form-input', 'rows': 3}),
+            'gender': forms.Select(attrs={'class': 'form-input', 'style': 'width:100%; background-size:14px 14px; background-repeat:no-repeat; animation:none;'}),            'address': forms.Textarea(attrs={'class': 'form-input', 'rows': 3}),
             'permanent_address': forms.Textarea(attrs={'class': 'form-input', 'rows': 3}),
             'photo': forms.FileInput(attrs={'class': 'form-input'}),
         }

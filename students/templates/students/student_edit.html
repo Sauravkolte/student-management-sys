@@ -1,184 +1,115 @@
 {% extends 'layouts/base.html' %}
-{% block title %}{{ student.full_name }} - Profile{% endblock %}
-{% block breadcrumb %}Students > {{ student.full_name }}{% endblock %}
-{% block content %}
+{% block title %}Edit {{ student.full_name }}{% endblock %}
+{% block breadcrumb %}Students > {{ student.full_name }} > Edit{% endblock %}
 
+{% block content %}
 <div class="page-header flex-between">
   <div>
-    <h1>👤 {{ student.full_name }}</h1>
-    <p>Student Profile</p>
+    <h1>✏️ Edit Student</h1>
+    <p>Editing: <strong>{{ student.full_name }}</strong></p>
   </div>
   <div>
-    <a href="{% url 'student_pdf' pk=student.pk %}" class="btn btn-success btn-sm">📄 Download PDF</a>
-    {% if request.user.role == 'admin' %}
-    <a href="{% url 'student_edit' pk=student.pk %}" class="btn btn-warning">✏️ Edit</a>
-    {% endif %}
-    <a href="{% url 'student_list' file_id=student.file_id %}" class="btn btn-secondary">← Back</a>
+    <a href="{% url 'student_profile' pk=student.pk %}" class="btn btn-secondary btn-sm">← Back to Profile</a>
   </div>
 </div>
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
-  <div class="card">
-    <div style="text-align: center; margin-bottom: 20px">
-      {% if student.photo %}
-      <img src="{{ student.photo.url }}" alt="Photo" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;" />
-      {% else %}
-      <div style="width: 80px; height: 80px; border-radius: 50%; background: #06b6d4; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; margin: 0 auto;">
-        {{ student.initials }}
+<div class="card" style="max-width: 700px;">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}" style="padding:10px; margin-bottom:15px; border-radius:6px;">
+        {{ message }}
       </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label style="display:block; margin-bottom:6px; font-weight:500;">Full Name *</label>
+      {{ form.full_name }}
+      {% if form.full_name.errors %}<span style="color:red;font-size:13px;">{{ form.full_name.errors.0 }}</span>{% endif %}
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+
+      <div class="form-group">
+        <label style="display:block; margin-bottom:6px; font-weight:500;">Roll Number</label>
+        {{ form.roll_no }}
+        {% if form.roll_no.errors %}<span style="color:red;font-size:13px;">{{ form.roll_no.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label style="display:block; margin-bottom:6px; font-weight:500;">PRN</label>
+        {{ form.prn }}
+        {% if form.prn.errors %}<span style="color:red;font-size:13px;">{{ form.prn.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label style="display:block; margin-bottom:6px; font-weight:500;">ABC ID</label>
+        {{ form.abc_id }}
+        {% if form.abc_id.errors %}<span style="color:red;font-size:13px;">{{ form.abc_id.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label style="display:block; margin-bottom:6px; font-weight:500;">Phone</label>
+        {{ form.phone }}
+        {% if form.phone.errors %}<span style="color:red;font-size:13px;">{{ form.phone.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label style="display:block; margin-bottom:6px; font-weight:500;">Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}<span style="color:red;font-size:13px;">{{ form.email.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label style="display:block; margin-bottom:6px; font-weight:500;">Parent Phone</label>
+        {{ form.parent_phone }}
+        {% if form.parent_phone.errors %}<span style="color:red;font-size:13px;">{{ form.parent_phone.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label style="display:block; margin-bottom:6px; font-weight:500;">Birthdate</label>
+        {{ form.birthdate }}
+        {% if form.birthdate.errors %}<span style="color:red;font-size:13px;">{{ form.birthdate.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label style="display:block; margin-bottom:6px; font-weight:500;">Gender</label>
+        {{ form.gender }}
+        {% if form.gender.errors %}<span style="color:red;font-size:13px;">{{ form.gender.errors.0 }}</span>{% endif %}
+      </div>
+
+    </div>
+
+    <div class="form-group" style="margin-top:16px;">
+      <label style="display:block; margin-bottom:6px; font-weight:500;">Local Address</label>
+      {{ form.address }}
+      {% if form.address.errors %}<span style="color:red;font-size:13px;">{{ form.address.errors.0 }}</span>{% endif %}
+    </div>
+
+    <div class="form-group" style="margin-top:16px;">
+      <label style="display:block; margin-bottom:6px; font-weight:500;">Permanent Address</label>
+      {{ form.permanent_address }}
+      {% if form.permanent_address.errors %}<span style="color:red;font-size:13px;">{{ form.permanent_address.errors.0 }}</span>{% endif %}
+    </div>
+
+    <div class="form-group" style="margin-top:16px;">
+      <label style="display:block; margin-bottom:6px; font-weight:500;">Photo</label>
+      {% if student.photo %}
+        <img src="{{ student.photo.url }}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;margin-bottom:8px;display:block;" />
       {% endif %}
-      <h2 style="margin-top: 10px">{{ student.full_name }}</h2>
-      <p style="color: #64748b">
-        {{ student.class_name }} | Div {{ student.division }} | Roll {{ student.roll_no }}
-      </p>
-      {% if student.status == 'normal' %}
-      <span class="badge badge-success">✅ Normal</span>
-      {% elif student.status == 'marked' %}
-      <span class="badge badge-warning">🚩 Edit Marked</span>
-      {% elif student.status == 'resolved' %}
-      <span class="badge badge-info">✅ Resolved</span>
-      {% endif %}
+      {{ form.photo }}
+      {% if form.photo.errors %}<span style="color:red;font-size:13px;">{{ form.photo.errors.0 }}</span>{% endif %}
     </div>
 
-    <h3 style="font-size: 14px; color: #64748b; margin: 15px 0 10px">📋 Personal Information</h3>
-    <table>
-      <tr>
-        <td style="font-weight: 600; width: 130px">Full Name</td>
-        <td>{{ student.full_name }}</td>
-      </tr>
-      <tr>
-        <td style="font-weight: 600">Phone</td>
-        <td>{{ student.phone|default:"Not provided" }}</td>
-      </tr>
-      <tr>
-        <td style="font-weight: 600">Email</td>
-        <td>{{ student.email|default:"Not provided" }}</td>
-      </tr>
-      <tr>
-        <td style="font-weight: 600">Birthdate</td>
-        <td>{{ student.birthdate|date:"d M Y"|default:"Not provided" }}</td>
-      </tr>
-      <tr>
-        <td style="font-weight: 600">Gender</td>
-        <td>{{ student.get_gender_display|default:"Not provided" }}</td>
-      </tr>
-      <tr>
-        <td style="font-weight: 600">Local Address</td>
-        <td>{{ student.address|default:"Not provided" }}</td>
-      </tr>
-      <tr>
-        <td style="font-weight: 600">Permanent Address</td>
-        <td>{{ student.permanent_address|default:"Not provided" }}</td>
-      </tr>
-    </table>
-  </div>
-
-  <div>
-    <div class="card">
-      <h3 style="font-size: 14px; color: #64748b; margin-bottom: 10px">👨‍👩‍👦 Parent / Guardian Information</h3>
-      <table>
-        <tr>
-          <td style="font-weight: 600; width: 130px">Parent Phone</td>
-          <td>{{ student.parent_phone|default:"Not provided" }}</td>
-        </tr>
-      </table>
+    <div style="margin-top:28px; display:flex; gap:10px;">
+      <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+      <a href="{% url 'student_profile' pk=student.pk %}" class="btn btn-secondary">Cancel</a>
     </div>
 
-    <div class="card">
-      <h3 style="font-size: 14px; color: #64748b; margin-bottom: 10px">🎓 Academic Information</h3>
-      <table>
-        <tr>
-          <td style="font-weight: 600; width: 130px">Class</td>
-          <td>{{ student.class_name }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">Division</td>
-          <td>{{ student.division }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">Year</td>
-          <td>{{ student.year }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">Roll Number</td>
-          <td>{{ student.roll_no }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">PRN</td>
-          <td>{{ student.prn }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">ABC ID</td>
-          <td>{{ student.abc_id|default:"Not provided" }}</td>
-        </tr>
-      </table>
-    </div>
-
-    <div class="card">
-      <h3 style="font-size: 14px; color: #64748b; margin-bottom: 10px">📁 File Information</h3>
-      <table>
-        <tr>
-          <td style="font-weight: 600; width: 130px">Source File</td>
-          <td>{{ student.file.file_name }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">Academic Year</td>
-          <td>{{ student.file.academic_year }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">Upload Date</td>
-          <td>{{ student.file.upload_date|date:"d M Y" }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">Last Modified</td>
-          <td>{{ student.updated_at|date:"d M Y, h:i A" }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: 600">Status</td>
-          <td>{{ student.get_status_display }}</td>
-        </tr>
-      </table>
-    </div>
-  </div>
+  </form>
 </div>
-
-<!-- Edit History for this student -->
-{% if request.user.role == 'admin' %}
-{% with notifications=student.notifications.all %}
-{% if notifications %}
-<div class="card" style="margin-top: 10px">
-  <div class="card-header">
-    <h3>📋 Edit Request History</h3>
-  </div>
-  <table>
-    <thead>
-      <tr>
-        <th>Date</th>
-        <th>Requested By</th>
-        <th>Field</th>
-        <th>Remark</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for notif in notifications %}
-      <tr>
-        <td style="font-size: 12px">{{ notif.created_at|date:"d M Y, h:i A" }}</td>
-        <td>{{ notif.requested_by.full_name }} ({{ notif.requested_by.get_role_display }})</td>
-        <td>{{ notif.get_field_to_edit_display }}</td>
-        <td style="font-size: 13px">{{ notif.remark }}</td>
-        <td>
-          <span class="badge {% if notif.status == 'pending' %}badge-warning{% elif notif.status == 'resolved' %}badge-success{% else %}badge-gray{% endif %}">
-            {{ notif.get_status_display }}
-          </span>
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% endif %}
-{% endwith %}
-{% endif %}
-
 {% endblock %}
