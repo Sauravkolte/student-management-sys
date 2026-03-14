@@ -290,17 +290,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 For support, email sauravkolte2104@gmail.com or open an issue in the GitHub repository.
 
-## 🗺️ Roadmap
-
-- [ ] Mobile app (React Native)
-- [ ] Attendance tracking
-- [ ] Grade management
-- [ ] Parent portal
-- [ ] SMS notifications
-- [ ] Bulk edit capabilities
-- [ ] Advanced reporting
-- [ ] API for third-party integrations
-
----
-
 **⭐ If you find this project helpful, please give it a star!**
